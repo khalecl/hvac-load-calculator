@@ -1,0 +1,144 @@
+{
+  "summary": "Modular Python architecture for HVAC load calculation supporting multiple building types and standards.",
+  "modules": [
+    {
+      "id": "core",
+      "name": "core",
+      "purpose": "Central module handling input/output, unit conversions, and orchestration.",
+      "public_functions": [
+        {
+          "name": "calculate_load",
+          "signature": "def calculate_load(input_data: dict, units: str = 'metric') -> dict",
+          "description": "Orchestrates the load calculation based on building type and selected method.",
+          "raises": [
+            "ValueError",
+            "KeyError"
+          ]
+        },
+        {
+          "name": "convert_units",
+          "signature": "def convert_units(value: float, from_unit: str, to_unit: str) -> float",
+          "description": "Converts between metric and imperial units.",
+          "raises": [
+            "ValueError"
+          ]
+        }
+      ],
+      "depends_on": [
+        "climate",
+        "building",
+        "load_calculators"
+      ],
+      "notes": "Entry point for the application. Validates input and routes to appropriate calculators."
+    },
+    {
+      "id": "climate",
+      "name": "climate",
+      "purpose": "Fetches and processes climate data for the given location.",
+      "public_functions": [
+        {
+          "name": "get_design_temperatures",
+          "signature": "def get_design_temperatures(location: str, provider: str = 'OpenWeatherMap') -> dict",
+          "description": "Returns dry bulb and wet bulb temperatures for the location.",
+          "raises": [
+            "ConnectionError",
+            "ValueError"
+          ]
+        }
+      ],
+      "depends_on": [],
+      "notes": "Uses OpenWeatherMap API with fallback to Open-Meteo. Caches results to avoid repeated calls."
+    },
+    {
+      "id": "building",
+      "name": "building",
+      "purpose": "Models building properties and materials, including fenestration database.",
+      "public_functions": [
+        {
+          "name": "get_building_properties",
+          "signature": "def get_building_properties(building_type: str, input_data: dict) -> dict",
+          "description": "Returns standardized building properties including U-values and SHGC.",
+          "raises": [
+            "KeyError"
+          ]
+        },
+        {
+          "name": "get_fenestration_properties",
+          "signature": "def get_fenestration_properties(window_type: str) -> dict",
+          "description": "Retrieves U-value and SHGC from the fenestration database.",
+          "raises": [
+            "KeyError"
+          ]
+        }
+      ],
+      "depends_on": [],
+      "notes": "Contains predefined material properties and allows manual overrides."
+    },
+    {
+      "id": "load_calculators",
+      "name": "load_calculators",
+      "purpose": "Implements different calculation methods (ASHRAE RTS, ACCA Manual J, livestock-specific).",
+      "public_functions": [
+        {
+          "name": "calculate_ashrae_rts",
+          "signature": "def calculate_ashrae_rts(building_data: dict, climate_data: dict, internal_loads: dict) -> dict",
+          "description": "Calculates load using ASHRAE RTS method.",
+          "raises": [
+            "ValueError"
+          ]
+        },
+        {
+          "name": "calculate_livestock",
+          "signature": "def calculate_livestock(building_data: dict, climate_data: dict, livestock_data: dict) -> dict",
+          "description": "Calculates load for poultry houses using animal heat and moisture models.",
+          "raises": [
+            "ValueError"
+          ]
+        }
+      ],
+      "depends_on": [
+        "building",
+        "climate"
+      ],
+      "notes": "Each method returns a standardized breakdown of sensible and latent loads."
+    }
+  ],
+  "shared_types": {
+    "BuildingData": "dict with keys: type, dimensions, construction, fenestration, etc.",
+    "ClimateData": "dict with keys: dry_bulb_c, wet_bulb_c, location",
+    "LoadResult": "dict with keys: total_cooling_btu_h, total_cooling_kw, components (list of dicts)"
+  },
+  "data_flow": [
+    {
+      "from": "core",
+      "to": "climate",
+      "data": "location"
+    },
+    {
+      "from": "core",
+      "to": "building",
+      "data": "input_data"
+    },
+    {
+      "from": "climate",
+      "to": "load_calculators",
+      "data": "climate_data"
+    },
+    {
+      "from": "building",
+      "to": "load_calculators",
+      "data": "building_data"
+    },
+    {
+      "from": "load_calculators",
+      "to": "core",
+      "data": "load_result"
+    }
+  ],
+  "build_order": [
+    "climate",
+    "building",
+    "load_calculators",
+    "core"
+  ]
+}

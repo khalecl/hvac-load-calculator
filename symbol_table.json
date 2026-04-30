@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "types": {
+    "BuildingData": {
+      "definition": "dict with keys: type, dimensions, construction, fenestration, etc.",
+      "origin_module": "_shared",
+      "description": ""
+    },
+    "ClimateData": {
+      "definition": "dict with keys: dry_bulb_c, wet_bulb_c, location",
+      "origin_module": "_shared",
+      "description": ""
+    },
+    "LoadResult": {
+      "definition": "dict with keys: total_cooling_btu_h, total_cooling_kw, components (list of dicts)",
+      "origin_module": "_shared",
+      "description": ""
+    }
+  },
+  "functions": {
+    "core.calculate_load": {
+      "signature": "def calculate_load(input_data: dict, units: str = 'metric') -> dict",
+      "module": "core",
+      "status": "implemented",
+      "description": "Orchestrates the load calculation based on building type and selected method."
+    },
+    "core.convert_units": {
+      "signature": "def convert_units(value: float, from_unit: str, to_unit: str) -> float",
+      "module": "core",
+      "status": "implemented",
+      "description": "Converts between metric and imperial units."
+    },
+    "climate.get_design_temperatures": {
+      "signature": "def get_design_temperatures(location: str, provider: str = 'OpenWeatherMap') -> dict",
+      "module": "climate",
+      "status": "implemented",
+      "description": "Returns dry bulb and wet bulb temperatures for the location."
+    },
+    "building.get_building_properties": {
+      "signature": "def get_building_properties(building_type: str, input_data: dict) -> dict",
+      "module": "building",
+      "status": "implemented",
+      "description": "Returns standardized building properties including U-values and SHGC."
+    },
+    "building.get_fenestration_properties": {
+      "signature": "def get_fenestration_properties(window_type: str) -> dict",
+      "module": "building",
+      "status": "implemented",
+      "description": "Retrieves U-value and SHGC from the fenestration database."
+    },
+    "load_calculators.calculate_ashrae_rts": {
+      "signature": "def calculate_ashrae_rts(building_data: dict, climate_data: dict, internal_loads: dict) -> dict",
+      "module": "load_calculators",
+      "status": "implemented",
+      "description": "Calculates load using ASHRAE RTS method."
+    },
+    "load_calculators.calculate_livestock": {
+      "signature": "def calculate_livestock(building_data: dict, climate_data: dict, livestock_data: dict) -> dict",
+      "module": "load_calculators",
+      "status": "implemented",
+      "description": "Calculates load for poultry houses using animal heat and moisture models."
+    }
+  },
+  "constants": {},
+  "exceptions": {
+    "ValueError": {
+      "module": "core",
+      "description": "from calculate_load"
+    },
+    "KeyError": {
+      "module": "core",
+      "description": "from calculate_load"
+    },
+    "ConnectionError": {
+      "module": "climate",
+      "description": "from get_design_temperatures"
+    }
+  }
+}

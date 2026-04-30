@@ -1,0 +1,398 @@
+{
+  "goal": "calculate HVAC cooling and heating load (in BTU/h or kW) for different building types",
+  "inputs": {
+    "format": "web form",
+    "example": {
+      "chicken_farm_broiler": {
+        "building_type": "chicken farm/poultry house",
+        "location": "Cairo, Egypt",
+        "dimensions": {
+          "length": "120m",
+          "width": "12m",
+          "height": "3m",
+          "floors": 1,
+          "orientation": "east-west"
+        },
+        "construction": {
+          "wall_type": "sandwich panel metal building",
+          "roof_type": "sandwich panel",
+          "insulation_r_value": "high"
+        },
+        "fenestration": {
+          "windows": {
+            "count": 0,
+            "description": "minimal windows"
+          },
+          "doors": {
+            "count": 2,
+            "size": "standard personnel doors"
+          }
+        },
+        "livestock": {
+          "species": "broilers",
+          "bird_count": 25000,
+          "stocking_density": "15-18 birds/m²",
+          "age_weeks": 5,
+          "average_weight_kg": 2.5
+        },
+        "ventilation": {
+          "strategy": "tunnel ventilation",
+          "minimum_ventilation_cfm_per_bird": 0.1,
+          "tunnel_air_velocity_ms": 2
+        },
+        "desired_indoor_conditions": {
+          "temperature_c": 22,
+          "relative_humidity_percent": 60
+        },
+        "other_loads": {
+          "lighting": "minor",
+          "feeders": "minor",
+          "drinkers": "minor"
+        }
+      },
+      "hospital_ward": {
+        "building_type": "hospital ward",
+        "location": "Cairo, Egypt",
+        "dimensions": {
+          "length": "4m",
+          "width": "5m",
+          "height": "2.74m",
+          "floors": 1,
+          "orientation": "south-facing window"
+        },
+        "construction": {
+          "wall_type": "concrete or brick",
+          "insulation_r_value": "high",
+          "description": "heavy construction, low U-value envelope"
+        },
+        "fenestration": {
+          "windows": {
+            "count": 1,
+            "size": "2m × 2m",
+            "glazing_type": "double",
+            "shgc": "low"
+          },
+          "doors": {
+            "count": 1,
+            "description": "good sealing"
+          }
+        },
+        "occupancy": {
+          "patients": 1,
+          "staff": 1,
+          "visitors": 0
+        },
+        "ventilation": {
+          "ach_total": 6,
+          "ach_outdoor_air": 2,
+          "pressure_relationship": "neutral or negative depending on infection risk"
+        },
+        "desired_indoor_conditions": {
+          "temperature_c": 22,
+          "relative_humidity_percent": 45
+        },
+        "internal_gains": {
+          "medical_equipment": "2.2 Btu/h·ft²",
+          "lighting": "2.3 Btu/h·ft²",
+          "people_sensible": "2.5 Btu/h·ft²"
+        },
+        "infection_control": {
+          "room_type": "standard_ward",
+          "filtration": "MERV_14",
+          "compliance_standard": "ASHRAE_Standard_170"
+        }
+      },
+      "school_classroom": {
+        "building_type": "school classroom",
+        "location": "Cairo, Egypt",
+        "dimensions": {
+          "length": "6m",
+          "width": "7m",
+          "height": "3m",
+          "floors": 1,
+          "orientation": "east-facing windows"
+        },
+        "construction": {
+          "wall_type": "concrete block",
+          "roof_type": "concrete slab with insulation",
+          "insulation_r_value": "moderate"
+        },
+        "fenestration": {
+          "windows": {
+            "count": 1,
+            "size": "2.5m × 4m",
+            "glazing_type": "double",
+            "shgc": "moderate"
+          },
+          "doors": {
+            "count": 1,
+            "size": "standard classroom door"
+          }
+        },
+        "occupancy": {
+          "students": 25,
+          "teachers": 1,
+          "activity_level": "seated light activity"
+        },
+        "ventilation": {
+          "ach_total": 6,
+          "ach_outdoor_air": 2,
+          "cfm_per_person": 10,
+          "cfm_per_sqft": 0.12
+        },
+        "desired_indoor_conditions": {
+          "temperature_c": 22,
+          "relative_humidity_percent": 50
+        },
+        "internal_gains": {
+          "lighting": "10-15 W/m²",
+          "equipment": "computers, projectors"
+        }
+      },
+      "office_building": {
+        "building_type": "office",
+        "location": "Cairo, Egypt",
+        "dimensions": {
+          "length": "30m",
+          "width": "40m",
+          "height": "3.0m",
+          "floors": 8,
+          "orientation": "mixed"
+        },
+        "construction": {
+          "wall_type": "curtain wall with insulated core",
+          "roof_type": "insulated concrete slab",
+          "insulation_r_value": "high",
+          "window_to_wall_ratio": 0.5
+        },
+        "fenestration": {
+          "windows": {
+            "count": 60,
+            "size": "2m × 2.5m",
+            "glazing_type": "double low-E",
+            "frame_material": "thermally broken aluminum",
+            "u_value": "1.8 W/m²·K",
+            "shgc": 0.35
+          },
+          "doors": {
+            "count": 4,
+            "size": "standard commercial doors"
+          }
+        },
+        "occupancy": {
+          "people_per_sqm": 0.1,
+          "total_people": 120,
+          "activity_level": "office work"
+        },
+        "ventilation": {
+          "cfm_per_person": 17,
+          "cfm_per_sqft": 0.06,
+          "ach_total": 6
+        },
+        "desired_indoor_conditions": {
+          "temperature_c": 23,
+          "relative_humidity_percent": 50
+        },
+        "internal_gains": {
+          "lighting": "10 W/m²",
+          "equipment": "computers, monitors, printers"
+        }
+      }
+    },
+    "size_estimate": "small to medium buildings"
+  },
+  "outputs": {
+    "format": "both detailed breakdown and simple totals",
+    "example": {
+      "detailed_breakdown": {
+        "total_cooling_load_btu_h": 45000,
+        "total_cooling_load_kw": 13.2,
+        "components": [
+          {
+            "name": "walls",
+            "sensible_btu_h": 5000,
+            "percentage": 11
+          },
+          {
+            "name": "roof",
+            "sensible_btu_h": 8000,
+            "percentage": 18
+          },
+          {
+            "name": "windows_conduction",
+            "sensible_btu_h": 2000,
+            "percentage": 4
+          },
+          {
+            "name": "windows_solar",
+            "sensible_btu_h": 12000,
+            "percentage": 27
+          },
+          {
+            "name": "occupants_sensible",
+            "sensible_btu_h": 6000,
+            "percentage": 13
+          },
+          {
+            "name": "occupants_latent",
+            "latent_btu_h": 4000,
+            "percentage": 9
+          },
+          {
+            "name": "lighting",
+            "sensible_btu_h": 5000,
+            "percentage": 11
+          },
+          {
+            "name": "ventilation_sensible",
+            "sensible_btu_h": 2000,
+            "percentage": 4
+          },
+          {
+            "name": "ventilation_latent",
+            "latent_btu_h": 1000,
+            "percentage": 2
+          }
+        ],
+        "peak_time": "15:30",
+        "warnings": [
+          "High solar gain from east windows - consider shading"
+        ]
+      },
+      "simple_totals": {
+        "total_cooling_load_tons": 3.75,
+        "total_cooling_load_btu_h": 45000,
+        "total_cooling_load_kw": 13.2,
+        "recommended_hvac_capacity_tons": 4.5
+      }
+    },
+    "breakdown_level": "component level with percentages",
+    "default_mode": "detailed"
+  },
+  "core_operations": [],
+  "constraints": {
+    "libraries_allowed": "",
+    "performance": ""
+  },
+  "non_goals": [],
+  "acceptance_criteria": [],
+  "building_types": [
+    {
+      "type": "school classroom",
+      "recommended_method": "ASHRAE_RTS",
+      "description": "High ventilation rates, strict temperature control, high internal gains"
+    },
+    {
+      "type": "hospital ward",
+      "recommended_method": "ASHRAE_RTS",
+      "description": "ASHRAE Standard 170 ventilation, infection control, high equipment loads"
+    },
+    {
+      "type": "chicken farm/poultry house",
+      "recommended_method": "livestock_specific",
+      "description": "Animal heat/moisture production, ammonia control, tunnel ventilation"
+    },
+    {
+      "type": "office",
+      "recommended_method": "ASHRAE_RTS",
+      "description": "Standard commercial building with typical occupancy and equipment"
+    },
+    {
+      "type": "residential",
+      "recommended_method": "ACCA_Manual_J",
+      "description": "Single or multi-family residential"
+    }
+  ],
+  "location_input": "city/country",
+  "climate_api": {
+    "provider": "OpenWeatherMap",
+    "api_key": "65b218fad0873e1e66b39b260899f5f1",
+    "backup_provider": "Open-Meteo",
+    "data_type": "outdoor_design_conditions",
+    "design_temperatures": "dry_bulb_and_wet_bulb"
+  },
+  "api_key_required": false,
+  "building_materials": [
+    "walls",
+    "roof",
+    "floor",
+    "insulation R-values"
+  ],
+  "fenestration": {
+    "windows": {
+      "count": "number of windows",
+      "size": "width × height",
+      "glazing_type": "single/double/triple",
+      "frame_material": "frame material",
+      "u_value": "U-value (W/m²·K or BTU/h·ft²·°F) - selectable from database or manual entry",
+      "shgc": "Solar Heat Gain Coefficient - selectable from database or manual entry"
+    },
+    "doors": {
+      "count": "number of doors",
+      "size": "width × height"
+    }
+  },
+  "dimensions": {
+    "floor_area": "total floor area or length × width per floor",
+    "height": "height per floor",
+    "floors": "number of floors",
+    "orientation": "building orientation"
+  },
+  "other_inputs": [
+    "number of occupants",
+    "desired indoor temperature",
+    "internal equipment/lighting loads"
+  ],
+  "user_experience": "walk the user through with good default examples for each type",
+  "units": {
+    "supported": [
+      "metric",
+      "imperial"
+    ],
+    "output": [
+      "BTU/h",
+      "kW"
+    ]
+  },
+  "calculation_standards": {
+    "ACCA_Manual_J": "For residential and light commercial buildings",
+    "ASHRAE_RTS": "For commercial/institutional buildings (offices, schools, hospitals)",
+    "CLTD_CLF": "Simplified method for quick estimates (marked as approximate)",
+    "livestock_specific": "Energy balance model for animal heat production and ventilation"
+  },
+  "method_selection": "automatic based on building type with user override option",
+  "livestock_specific": {
+    "animal_heat_tables": true,
+    "moisture_production": true,
+    "ventilation_rates_by_age_weight": true,
+    "supported_species": [
+      "broilers",
+      "layers"
+    ]
+  },
+  "climate_data_details": {
+    "design_temperatures": "dry_bulb_and_wet_bulb",
+    "data_type": "outdoor_design_conditions"
+  },
+  "fenestration_database": {
+    "enabled": true,
+    "window_types": [
+      {
+        "name": "Single glazing aluminum",
+        "u_value_metric": 5.7,
+        "u_value_imperial": 1,
+        "shgc": 0.86,
+        "frame_material": "aluminum"
+      },
+      {
+        "name": "Double glazing low-E thermal break",
+        "u_value_metric": 1.8,
+        "u_value_imperial": 0.32,
+        "shgc": 0.35,
+        "frame_material": "thermally_broken_aluminum"
+      }
+    ],
+    "allow_manual_override": true,
+    "validation_warnings": true
+  }
+}
